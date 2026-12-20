@@ -216,9 +216,9 @@ if (
     | grep -xi '[^[:space:]]\+' \
     | grep -Ev '(`|<|>|\[|\]|:)' \
     | grep -Ev '^[-*_]{3,}$') && {
-    : ERROR: Dangling words found
-    exit 1
-  } || exit 0
+      : ERROR: Dangling words found
+      exit 1
+    } || exit 0
 ); then
   :
 else
