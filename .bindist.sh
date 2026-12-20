@@ -225,6 +225,9 @@ rm -f ./pasm ./zasm > /dev/null 2>&1
 cat "${CWSDSTUB:?}" ./hexcom > ./hexcom.exe && rm -f ./hexcom
 cat "${CWSDSTUB:?}" ./asm > ./asm.exe && rm -f ./asm
 
+mzchecksum --set auto asm.exe || :
+mzchecksum --set auto hexcom.exe || :
+
 zip -0 -X -D -j ./TPZASM86.ZIP hexcom.exe asm.exe
 rm -f ./hexcom.exe ./asm.exe
 advzip -z4 ./TPZASM86.ZIP
@@ -294,6 +297,12 @@ rm -f ./pasm ./zasm > /dev/null 2>&1
 sed "s|${OS2OLD:?}|${OS2TPZ:?}|" ./asm > ./asm.exe && rm -f ./asm
 sed "s|${OS2OLD:?}|${OS2HEX:?}|" ./hexcom > ./hexcom.exe && rm -f ./hexcom
 
+lxlite /LA- /MR3 /ML2 /MF1 /P- /B- /Y /U- asm.exe || :
+lxlite /LA- /MR3 /ML2 /MF1 /P- /B- /Y /U- hexcom.exe || :
+
+mzchecksum --set auto asm.exe || :
+mzchecksum --set auto hexcom.exe || :
+
 zip -0 -X -D -j ./TPZASMO2.ZIP hexcom.exe asm.exe
 rm -f ./hexcom.exe ./asm.exe
 advzip -z4 ./TPZASMO2.ZIP
@@ -343,6 +352,9 @@ rm -f -r ./pasm ./zasm ./hexcom.exe ./asm.exe ./TPZASM32.ZIP > /dev/null 2>&1
 
 rm -f ./pasm ./zasm > /dev/null 2>&1
 
+mzchecksum --set auto asm.exe || :
+mzchecksum --set auto hexcom.exe || :
+
 zip -0 -X -D -j ./TPZASM32.ZIP hexcom.exe asm.exe
 rm -f ./hexcom.exe ./asm.exe
 advzip -z4 ./TPZASM32.ZIP
@@ -361,6 +373,9 @@ rm -f -r ./pasm ./zasm ./hexcom.exe ./asm.exe ./TPZASM64.ZIP > /dev/null 2>&1
 "${MAKE:?}" CC="x86_64-w64-mingw32ucrt-gcc" LDFLAGS="-s"
 
 rm -f ./pasm ./zasm > /dev/null 2>&1
+
+mzchecksum --set auto asm.exe || :
+mzchecksum --set auto hexcom.exe || :
 
 zip -0 -X -D -j ./TPZASM64.ZIP hexcom.exe asm.exe
 rm -f ./hexcom.exe ./asm.exe
